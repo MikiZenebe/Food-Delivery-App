@@ -19,3 +19,9 @@ export interface HealthCheckResponse {
   status: string;
   timestamp: Date;
 }
+
+export interface JWTPayload {
+  sub: string;
+  email: string;
+  role: string;
+}
