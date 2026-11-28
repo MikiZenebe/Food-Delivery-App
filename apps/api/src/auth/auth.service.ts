@@ -14,7 +14,7 @@ import { JWTPayload } from '@food-delivery/types';
 import { LoginDto } from './dto/login.dto';
 
 @Injectable()
-export class AuthServices {
+export class AuthService {
   constructor(
     @Inject('DB') private db: Database,
     private jwtService: JwtService,
