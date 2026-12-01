@@ -1,38 +1,18 @@
-import { View, Text, ActivityIndicator } from "react-native";
-import { HealthCheckResponse } from "@food-delivery/types";
-import { useQuery } from "@tanstack/react-query";
-import { api } from "@/lib/axios";
+import { Redirect } from "expo-router";
+import { useAuth } from "@/context/auth-context";
+import { UserRole } from "@food-delivery/types";
 
-export default function HomeScreen() {
-  const {
-    data: health,
-    error,
-    isLoading,
-  } = useQuery<HealthCheckResponse>({
-    queryKey: ["health"],
-    queryFn: () =>
-      api.get<HealthCheckResponse>("/health").then((res) => res.data),
-  });
+export default function Index() {
+  const { user, isLoading } = useAuth();
 
-  return (
-    <View className="flex-1 items-center justify-center p-24">
-      <Text className="text-4xl bg-red-500">Food Delivery</Text>
-      <Text>Connection Text</Text>
+  if (isLoading) return null;
 
-      {isLoading && <ActivityIndicator size="large" color="#ff6b35" />}
+  if (!user) return <Redirect href="/(auth)/(login)/login" />;
 
-      {health && (
-        <View>
-          <Text>API Status: {health.status}</Text>
-          <Text>{new Date(health.timestamp).toLocaleString()}</Text>
-        </View>
-      )}
+  if (user.role === UserRole.CUSTOMER) return <Redirect href="/(customer)" />;
+  if (user.role === UserRole.RESTAURANT_OWNER)
+    return <Redirect href="/(owner)" />;
+  if (user.role === UserRole.DRIVER) return <Redirect href="/(driver)" />;
 
-      {error && (
-        <View>
-          <Text>Couldn't not reach the API. is the server running?</Text>
-        </View>
-      )}
-    </View>
-  );
+  return <Redirect href="/(auth)/(login)/login" />;
 }

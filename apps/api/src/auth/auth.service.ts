@@ -42,6 +42,7 @@ export class AuthService {
       .returning();
 
     return {
+      message: 'User Created Successfully',
       user: this.sanitizeUser(user),
       token: this.generateToken(user),
     };

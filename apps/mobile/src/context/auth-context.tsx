@@ -26,22 +26,21 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
+    async function checkExistingSession() {
+      try {
+        const token = await getToken();
+        if (token) {
+          const res = await api.get("/auth/me");
+          setUser(res.data);
+        }
+      } catch (error) {
+        await deleteToken();
+      } finally {
+        setIsLoading(false);
+      }
+    }
     checkExistingSession();
   }, []);
-
-  async function checkExistingSession() {
-    try {
-      const token = await getToken();
-      if (token) {
-        const res = await api.get("/auth/me");
-        setUser(res.data);
-      }
-    } catch (error) {
-      await deleteToken();
-    } finally {
-      setIsLoading(false);
-    }
-  }
 
   async function login(email: string, password: string) {
     const res = await api.post("/auth/login", { email, password });
