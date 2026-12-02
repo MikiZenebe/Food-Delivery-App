@@ -8,7 +8,7 @@ import {
   ScrollView,
 } from "react-native";
 import { router } from "expo-router";
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
+import { Utensils, Mail, Lock, Eye, EyeOff, LogIn } from "lucide-react-native";
 
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
@@ -22,6 +22,7 @@ export default function LoginScreen() {
   const [password, setPassword] = useState("");
   const [isLoading, setIsLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
+
   const [alert, setAlert] = useState<{
     visible: boolean;
     type: AlertType;
@@ -44,8 +45,7 @@ export default function LoginScreen() {
   }
 
   async function handleLogin() {
-    // Empty fields
-    if (!email || !password) {
+    if (!email.trim() || !password) {
       showAlert(
         "warning",
         "Missing information",
@@ -84,7 +84,7 @@ export default function LoginScreen() {
           {/* Brand */}
           <View className="flex-row items-center mb-12">
             <View className="w-11 h-11 rounded-2xl bg-[#FF6B35] items-center justify-center">
-              <FontAwesomeFreeSolid name="burger" size={25} color="white" />
+              <Utensils size={24} color="#FFFFFF" strokeWidth={2.5} />
             </View>
 
             <Text className="text-xl font-extrabold text-[#252525] ml-3">
@@ -95,8 +95,9 @@ export default function LoginScreen() {
           {/* Hero */}
           <View className="mb-10">
             <View className="w-full h-44 bg-[#FFE8D9] rounded-[28px] items-center justify-center mb-8">
-              <FontAwesomeFreeSolid name="utensils" size={75} color="#FF6B35" />
-              <View className="flex-row items-center mt-2">
+              <Utensils size={68} color="#FF6B35" strokeWidth={1.8} />
+
+              <View className="flex-row items-center mt-3">
                 <Text className="text-sm font-semibold text-[#A65B3B]">
                   Delicious food, delivered to you
                 </Text>
@@ -115,16 +116,17 @@ export default function LoginScreen() {
 
           {/* Form */}
           <View className="gap-5">
+            {/* Email */}
             <View>
               <Text className="text-sm font-semibold text-[#333] mb-2">
                 Email address
               </Text>
 
               <View className="flex-row items-center h-[56px] bg-white border border-[#EDE5DF] rounded-2xl px-4">
-                <FontAwesomeFreeSolid name="envelope" size={20} color="#999" />
+                <Mail size={20} color="#999" strokeWidth={2} />
 
                 <Input
-                  className="flex-1 border-0 bg-ውሂተ ml-2 text-[15px]"
+                  className="flex-1 border-0 bg-transparent ml-2 text-[15px]"
                   placeholder="you@example.com"
                   value={email}
                   onChangeText={setEmail}
@@ -135,13 +137,14 @@ export default function LoginScreen() {
               </View>
             </View>
 
+            {/* Password */}
             <View>
               <Text className="text-sm font-semibold text-[#333] mb-2">
                 Password
               </Text>
 
               <View className="flex-row items-center h-[56px] bg-white border border-[#EDE5DF] rounded-2xl px-4">
-                <FontAwesomeFreeSolid name="lock" size={20} color="#999" />
+                <Lock size={20} color="#999" strokeWidth={2} />
 
                 <Input
                   className="flex-1 border-0 bg-transparent ml-2 text-[15px]"
@@ -151,12 +154,15 @@ export default function LoginScreen() {
                   secureTextEntry={!showPassword}
                 />
 
-                <Pressable onPress={() => setShowPassword(!showPassword)}>
-                  <FontAwesomeFreeSolid
-                    name={showPassword ? "eye-slash" : "eye"}
-                    size={20}
-                    color="#999"
-                  />
+                <Pressable
+                  onPress={() => setShowPassword(!showPassword)}
+                  hitSlop={10}
+                >
+                  {showPassword ? (
+                    <EyeOff size={20} color="#999" strokeWidth={2} />
+                  ) : (
+                    <Eye size={20} color="#999" strokeWidth={2} />
+                  )}
                 </Pressable>
               </View>
             </View>
@@ -183,11 +189,8 @@ export default function LoginScreen() {
                   <Text className="text-white text-base font-bold mr-2">
                     Sign in
                   </Text>
-                  <FontAwesomeFreeSolid
-                    name="right-to-bracket"
-                    size={19}
-                    color="white"
-                  />
+
+                  <LogIn size={19} color="#FFFFFF" strokeWidth={2.5} />
                 </View>
               )}
             </Pressable>
@@ -195,7 +198,9 @@ export default function LoginScreen() {
 
           {/* Register */}
           <View className="flex-row justify-center items-center mt-10">
-            <Text className="text-[#888] text-sm">Don't have an account? </Text>
+            <Text className="text-[#888] text-sm">
+              Don&apos;t have an account?{" "}
+            </Text>
 
             <Pressable
               onPress={() => router.push("/(auth)/(register)/register")}

@@ -8,7 +8,18 @@ import {
   ScrollView,
 } from "react-native";
 import { router } from "expo-router";
-import { FontAwesomeFreeSolid } from "@react-native-vector-icons/fontawesome-free-solid";
+import {
+  Utensils,
+  Mail,
+  Lock,
+  Eye,
+  EyeOff,
+  ArrowRight,
+  UserRound,
+  Store,
+  Bike,
+  CircleCheck,
+} from "lucide-react-native";
 
 import { Input } from "@/components/ui/input";
 import { Text } from "@/components/ui/text";
@@ -17,13 +28,9 @@ import CustomAlert, { AlertType } from "@/components/ui/custom-alert";
 import { UserRole } from "@food-delivery/types";
 
 const ROLES = [
-  { label: "Customer", value: UserRole.CUSTOMER, icon: "user" },
-  {
-    label: "Restaurant",
-    value: UserRole.RESTAURANT_OWNER,
-    icon: "store",
-  },
-  { label: "Driver", value: UserRole.DRIVER, icon: "motorcycle" },
+  { label: "Customer", value: UserRole.CUSTOMER, Icon: UserRound },
+  { label: "Restaurant", value: UserRole.RESTAURANT_OWNER, Icon: Store },
+  { label: "Driver", value: UserRole.DRIVER, Icon: Bike },
 ] as const;
 
 export default function RegisterScreen() {
@@ -73,11 +80,13 @@ export default function RegisterScreen() {
         password,
         role,
       });
+
       showAlert(
         "success",
         "Registration Success",
-        "Your account has been created successfully again.",
+        "Your account has been created successfully.",
       );
+
       setFirstName("");
       setLastName("");
       setEmail("");
@@ -109,7 +118,7 @@ export default function RegisterScreen() {
           {/* Brand */}
           <View className="flex-row items-center mb-10">
             <View className="w-11 h-11 rounded-2xl bg-[#FF6B35] items-center justify-center">
-              <FontAwesomeFreeSolid name="burger" size={25} color="white" />
+              <Utensils size={24} color="#FFFFFF" strokeWidth={2.5} />
             </View>
 
             <Text className="text-xl font-extrabold text-[#252525] ml-3">
@@ -120,7 +129,8 @@ export default function RegisterScreen() {
           {/* Hero */}
           <View className="mb-8">
             <View className="w-full h-36 bg-[#FFE8D9] rounded-[28px] items-center justify-center mb-7">
-              <FontAwesomeFreeSolid name="utensils" size={58} color="#FF6B35" />
+              <Utensils size={58} color="#FF6B35" strokeWidth={1.8} />
+
               <Text className="text-sm font-semibold text-[#A65B3B] mt-2">
                 Your favorite food, one tap away
               </Text>
@@ -154,20 +164,21 @@ export default function RegisterScreen() {
                     autoCapitalize="words"
                   />
                 </View>
-                <View className="flex-1 mt-4">
-                  <Text className="text-sm font-semibold text-[#333] mb-2">
-                    Last name
-                  </Text>
+              </View>
 
-                  <View className="h-[54px] bg-white border border-[#EDE5DF] rounded-2xl px-3 justify-center">
-                    <Input
-                      className="border-0 bg-transparent text-[14px]"
-                      placeholder="Doe"
-                      value={lastName}
-                      onChangeText={setLastName}
-                      autoCapitalize="words"
-                    />
-                  </View>
+              <View className="flex-1">
+                <Text className="text-sm font-semibold text-[#333] mb-2">
+                  Last name
+                </Text>
+
+                <View className="h-[54px] bg-white border border-[#EDE5DF] rounded-2xl px-3 justify-center">
+                  <Input
+                    className="border-0 bg-transparent text-[14px]"
+                    placeholder="Doe"
+                    value={lastName}
+                    onChangeText={setLastName}
+                    autoCapitalize="words"
+                  />
                 </View>
               </View>
             </View>
@@ -179,7 +190,7 @@ export default function RegisterScreen() {
               </Text>
 
               <View className="flex-row items-center h-[56px] bg-white border border-[#EDE5DF] rounded-2xl px-4">
-                <FontAwesomeFreeSolid name="envelope" size={17} color="#999" />
+                <Mail size={19} color="#999" strokeWidth={2} />
 
                 <Input
                   className="flex-1 border-0 bg-transparent ml-3 text-[15px]"
@@ -200,7 +211,7 @@ export default function RegisterScreen() {
               </Text>
 
               <View className="flex-row items-center h-[56px] bg-white border border-[#EDE5DF] rounded-2xl px-4">
-                <FontAwesomeFreeSolid name="lock" size={19} color="#999" />
+                <Lock size={19} color="#999" strokeWidth={2} />
 
                 <Input
                   className="flex-1 border-0 bg-transparent mx-2 text-[15px]"
@@ -210,12 +221,15 @@ export default function RegisterScreen() {
                   secureTextEntry={!showPassword}
                 />
 
-                <Pressable onPress={() => setShowPassword(!showPassword)}>
-                  <FontAwesomeFreeSolid
-                    name={showPassword ? "eye-slash" : "eye"}
-                    size={18}
-                    color="#999"
-                  />
+                <Pressable
+                  onPress={() => setShowPassword(!showPassword)}
+                  hitSlop={10}
+                >
+                  {showPassword ? (
+                    <EyeOff size={19} color="#999" />
+                  ) : (
+                    <Eye size={19} color="#999" />
+                  )}
                 </Pressable>
               </View>
             </View>
@@ -229,6 +243,7 @@ export default function RegisterScreen() {
               <View className="flex-row gap-2">
                 {ROLES.map((item) => {
                   const selected = role === item.value;
+                  const Icon = item.Icon;
 
                   return (
                     <Pressable
@@ -240,10 +255,10 @@ export default function RegisterScreen() {
                           : "bg-white border-[#EDE5DF]"
                       }`}
                     >
-                      <FontAwesomeFreeSolid
-                        name={item.icon}
-                        size={20}
+                      <Icon
+                        size={22}
                         color={selected ? "#FF6B35" : "#999"}
+                        strokeWidth={selected ? 2.4 : 2}
                       />
 
                       <Text
@@ -258,10 +273,10 @@ export default function RegisterScreen() {
 
                       {selected && (
                         <View className="absolute top-2 right-2">
-                          <FontAwesomeFreeSolid
-                            name="check-circle"
-                            size={12}
+                          <CircleCheck
+                            size={14}
                             color="#FF6B35"
+                            fill="#FFF0E8"
                           />
                         </View>
                       )}
@@ -294,11 +309,7 @@ export default function RegisterScreen() {
                     Create account
                   </Text>
 
-                  <FontAwesomeFreeSolid
-                    name="arrow-right"
-                    size={17}
-                    color="white"
-                  />
+                  <ArrowRight size={19} color="#FFFFFF" strokeWidth={2.5} />
                 </View>
               )}
             </Pressable>
