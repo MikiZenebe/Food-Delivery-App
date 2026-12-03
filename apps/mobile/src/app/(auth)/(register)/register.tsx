@@ -105,10 +105,7 @@ export default function RegisterScreen() {
   }
 
   return (
-    <KeyboardAvoidingView
-      className="flex-1 bg-[#FFFAF5]"
-      behavior={Platform.OS === "ios" ? "padding" : undefined}
-    >
+    <KeyboardAvoidingView className="flex-1 bg-[#FFFAF5]" behavior="padding">
       <ScrollView
         contentContainerStyle={{ flexGrow: 1 }}
         keyboardShouldPersistTaps="handled"
